@@ -1,6 +1,6 @@
 {
   "name": "List FILMSall",
-  "short_name": "FILMSall",
+  "short_name": "List-FILMSall",
   "description": "Application collaborative de gestion de médias.",
   "start_url": "./index.html",
   "display": "standalone",
