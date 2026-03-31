@@ -1,0 +1,17 @@
+{
+  "name": "List FILMSall",
+  "short_name": "FILMSall",
+  "description": "Application collaborative de gestion de médias.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#bb86fc",
+  "icons":[
+    {
+      "src": "./filmsall.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
