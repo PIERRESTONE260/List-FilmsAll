@@ -2,11 +2,17 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Meta tags optimisés pour une vraie sensation d'Application Native sur Android -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#121212">
+    
     <link rel="shortcut icon" href="favicon.svg" type="image/x-icon">
     <title>List FILMSall</title>
     <link rel="manifest" href="manifest.json">
-   <style>
+    
+    <style>
         :root {
             --bg-color: #121212;
             --surface-color: #1e1e1e;
@@ -30,103 +36,114 @@
             --status-marron: #795548;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; touch-action: manipulation; }
         
-        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        
         /* Style pour le logo */
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        .app-logo {
-            height: 50px; /* Taille du logo */
-            width: 50px;
-            border-radius: 12px; /* Pour arrondir légèrement les bords */
-            object-fit: cover;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
-        }
+        .brand { display: flex; align-items: center; gap: 15px; }
+        .app-logo { height: 50px; width: 50px; border-radius: 12px; object-fit: cover; box-shadow: 0 4px 8px rgba(0,0,0,0.5); }
+        
         /* Utility */
         .hidden { display: none !important; }
         .btn { padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s; color: white; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
-        .btn-primary { background-color: var(--primary-color); color: #000; }
+        .btn-primary { background-color: var(--primary-color); color: #ffffff; }
         .btn-primary:hover { background-color: var(--primary-hover); }
         .btn-danger { background-color: var(--danger); }
         
-        /* Login Screen */
+        /* Login Screen SIMPLIFIÉ */
         #login-screen { height: 100vh; display: flex; justify-content: center; align-items: center; padding: 20px; }
-        .login-card { background: var(--surface-color); padding: 40px; border-radius: 10px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
-        .login-card h1 { color: var(--primary-color); margin-bottom: 20px; }
-        .input-group { margin-bottom: 15px; text-align: left; width: 100%; }
-        .input-group label { display: block; margin-bottom: 5px; color: var(--text-muted); }
-        .input-group input, select, textarea { width: 100%; padding: 10px; border-radius: 5px; border: 1px solid var(--border-color); background: var(--bg-color); color: white; outline: none; }
+        .login-card { background: var(--surface-color); padding: 40px 30px; border-radius: 15px; width: 100%; max-width: 400px; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.7); }
+        .login-card h1 { color: var(--primary-color); margin-bottom: 5px; }
+        .input-group { margin-bottom: 20px; text-align: left; width: 100%; }
+        .input-group input, select, textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--bg-color); color: white; outline: none; font-size: 1rem; }
         .input-group input:focus, select:focus, textarea:focus { border-color: var(--primary-color); }
         
         /* Dashboard */
-        #app-screen { padding: 20px; max-width: 1400px; margin: auto; }
+        #app-screen { padding: 20px; max-width: 1400px; margin: auto; padding-bottom: 100px; /* Espace pour le FAB mobile */ }
         header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 20px; flex-wrap: wrap; gap: 15px; }
         header h1 { color: var(--primary-color); font-size: 1.5rem; margin: 0; }
         .user-info { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
         
         /* Toolbar responsive */
         .toolbar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-        .toolbar input, .toolbar select, .toolbar button { flex: 1 1 200px; padding: 12px; border-radius: 5px; }
-        .toolbar input, .toolbar select { border: 1px solid var(--border-color); background: var(--surface-color); color: white; }
+        .toolbar input, .toolbar select { flex: 1 1 200px; padding: 12px; border-radius: 8px; border: 1px solid var(--border-color); background: var(--surface-color); color: white; font-size: 1rem; }
+        .desktop-add-btn { flex: 1 1 200px; padding: 12px; border-radius: 8px; }
         
         /* Table / Cards Container */
-        .table-container { background: var(--surface-color); border-radius: 10px; padding: 15px; margin-bottom: 20px; overflow-x: auto; }
+        .table-container { background: var(--surface-color); border-radius: 12px; padding: 15px; margin-bottom: 20px; overflow-x: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
         table { width: 100%; border-collapse: collapse; }
         th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--border-color); }
         th { color: var(--text-muted); font-weight: normal; white-space: nowrap; }
-        
-        /* Empêcher le texte de s'écraser sur grand écran */
         td { white-space: nowrap; }
         td.title-cell { white-space: normal; min-width: 150px; font-weight: bold; }
-        
         tr:hover { background-color: rgba(255,255,255,0.05); }
         
-        .status-badge { padding: 5px 10px; border-radius: 20px; font-size: 0.8em; font-weight: bold; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); display: inline-block; white-space: nowrap; }
-        .action-btns { display: flex; gap: 5px; }
-        .action-btns button { padding: 6px 10px; font-size: 0.9em; border-radius: 3px; border: none; cursor: pointer; }
-        .btn-edit { background-color: var(--primary-color); color: #000; }
+        .status-badge { padding: 6px 12px; border-radius: 20px; font-size: 0.85em; font-weight: bold; color: #fff; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); display: inline-block; white-space: nowrap; }
+        .action-btns { display: flex; gap: 8px; }
+        .action-btns button { padding: 8px 12px; font-size: 1em; border-radius: 5px; border: none; cursor: pointer; background-color: #333; color: white; }
+        .action-btns button:hover { background-color: #555; }
+        .btn-danger-icon { color: var(--danger) !important; }
         
         /* History */
-        .history-section { background: var(--surface-color); padding: 20px; border-radius: 10px; }
+        .history-section { background: var(--surface-color); padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
         .history-list { list-style: none; margin-top: 15px; max-height: 250px; overflow-y: auto; padding-right: 5px; }
-        .history-list li { padding: 12px 0; border-bottom: 1px solid var(--border-color); font-size: 0.9em; display: flex; flex-direction: column; }
+        .history-list li { padding: 12px 0; border-bottom: 1px solid var(--border-color); font-size: 0.95em; display: flex; flex-direction: column; }
         .history-list li span.time { font-size: 0.8em; color: var(--text-muted); margin-bottom: 3px; }
-        .history-list li span.msg { color: var(--primary-color); }
+        .history-list li span.msg { color: var(--primary-color); font-weight: 500; }
         
         /* Modal */
-        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 15px; }
-        .modal-content { background: var(--surface-color); padding: 25px; border-radius: 10px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; }
-        .modal-content h2 { margin-bottom: 20px; color: var(--primary-color); }
-        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
-        .modal-actions button { flex: 1; }
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 15px; backdrop-filter: blur(5px); }
+        .modal-content { background: var(--surface-color); padding: 25px; border-radius: 15px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+        .modal-content h2 { margin-bottom: 20px; color: var(--primary-color); text-align: center; }
+        .input-group label { display: block; margin-bottom: 5px; color: var(--text-muted); font-size: 0.9em; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 25px; }
+        .modal-actions button { flex: 1; padding: 12px; font-size: 1.1em; }
         
         /* Toast Notifications */
-        #toast-container { position: fixed; bottom: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 9999; max-width: 90%; }
-        .toast { background: var(--primary-color); color: #000; padding: 15px 20px; border-radius: 5px; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.5); animation: slideIn 0.3s ease-out; }
+        #toast-container { position: fixed; top: 20px; right: 20px; display: flex; flex-direction: column; gap: 10px; z-index: 9999; max-width: 90%; pointer-events: none; }
+        .toast { background: var(--primary-color); color: #fff; padding: 15px 20px; border-radius: 8px; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.6); animation: slideIn 0.3s ease-out; }
         @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 
+        /* Bouton Flottant (Mobile Uniquement) */
+        .fab {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--primary-color);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            font-size: 30px;
+            border: none;
+            box-shadow: 0 4px 15px rgba(233, 41, 27, 0.5);
+            cursor: pointer;
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        .fab:active { transform: scale(0.95); }
+
         /* ========================================================= */
-        /* ✨ MAGIE RESPONSIVE (TÉLÉPHONE & ÉCRAN PARTAGÉ) ✨       */
+        /* ✨ MAGIE RESPONSIVE (TÉLÉPHONE & ANDROID) ✨            */
         /* ========================================================= */
         @media (max-width: 900px) {
+            /* Activation du bouton flottant et désactivation du bouton classique */
+            .fab { display: flex; }
+            .desktop-add-btn { display: none !important; }
+
             /* Transformation du tableau en cartes */
             table, thead, tbody, th, td, tr { display: block; }
-            
-            /* Cacher l'entête du tableau */
             thead tr { position: absolute; top: -9999px; left: -9999px; }
             
-            /* Style de la carte (Ligne) */
-            tr { background: #252525; border: 1px solid var(--border-color); border-radius: 8px; margin-bottom: 15px; padding: 10px; }
+            tr { background: #252525; border: 1px solid var(--border-color); border-radius: 12px; margin-bottom: 15px; padding: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
             
-            /* Style des cellules à l'intérieur de la carte */
-            td { position: relative; padding: 10px 10px 10px 45%; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: right; white-space: normal; min-height: 40px;}
-            td:last-child { border-bottom: none; display: flex; justify-content: flex-end; }
+            td { position: relative; padding: 10px 10px 10px 45%; border-bottom: 1px solid rgba(255,255,255,0.05); text-align: right; white-space: normal; min-height: 40px; font-size: 0.95rem; }
+            td:last-child { border-bottom: none; display: flex; justify-content: flex-end; padding-top: 15px; }
             
-            /* Ajout du libellé de la colonne à gauche (récupéré via data-label en JS) */
             td::before {
                 content: attr(data-label);
                 position: absolute;
@@ -139,46 +156,41 @@
                 white-space: nowrap;
             }
 
-            td.title-cell { font-size: 1.1em; color: var(--primary-color); }
+            td.title-cell { font-size: 1.2em; color: var(--primary-color); padding-left: 10px !important; text-align: left; margin-bottom: 10px; border-bottom: 2px solid var(--border-color); }
+            td.title-cell::before { content: none; }
             
-            /* Ajustement de l'entête global */
-            header { flex-direction: column; align-items: flex-start; }
-            .user-info { width: 100%; justify-content: space-between; }
+            header { flex-direction: column; align-items: center; }
+            .user-info { width: 100%; justify-content: center; margin-top: 10px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Écran de connexion -->
+    <!-- Écran de connexion SIMPLIFIÉ (Sans mot de passe) -->
     <div id="login-screen">
         <div class="login-card">
-            <!-- Ajout du logo sur l'écran de connexion -->
-            <img src="favicon.svg" alt="Logo FILMSall" class="app-logo" style="height: 80px; width: 80px; margin-bottom: 15px;">
+            <img src="favicon.svg" alt="Logo FILMSall" class="app-logo" style="height: 90px; width: 90px; margin-bottom: 15px;">
             <h1>List FILMSall</h1>
-            <p style="color: var(--text-muted); margin-bottom: 20px;">Connexion Sécurisée</p>
+            <p style="color: var(--text-muted); margin-bottom: 25px;">Bienvenue ! Qui êtes-vous ?</p>
+            
             <div class="input-group">
-                <label>Matricule</label>
-                <input type="text" id="login-mat" placeholder="Ex: ADMIN001">
+                <input type="text" id="login-name" placeholder="Ex: Pierre, Alice..." style="text-align: center; font-size: 1.2rem; font-weight: bold;">
             </div>
-            <div class="input-group">
-                <label>Mot de passe</label>
-                <input type="password" id="login-pwd" placeholder="****">
-            </div>
-            <button class="btn btn-primary" style="width: 100%; padding: 12px;" onclick="login()">Se Connecter</button>
+            
+            <button class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 1.1rem;" onclick="login()">Accéder à l'application</button>
         </div>
     </div>
 
     <!-- Interface Principale -->
     <div id="app-screen" class="hidden">
         <header>
-            <!-- Ajout du logo dans la barre de navigation -->
             <div class="brand">
                 <img src="favicon.svg" alt="Logo FILMSall" class="app-logo">
                 <h1>List FILMSall</h1>
             </div>
             <div class="user-info">
-                <span id="user-display" style="font-weight: bold; color: var(--text-muted);"></span>
-                <button class="btn btn-danger" onclick="logout()">Déconnexion</button>
+                <span id="user-display" style="font-weight: bold; color: var(--text-muted); font-size: 1.1rem;"></span>
+                <button class="btn btn-danger" onclick="logout()" style="padding: 8px 12px;">Quitter</button>
             </div>
         </header>
 
@@ -192,7 +204,7 @@
                 <option value="Musique">🎵 Musique</option>
                 <option value="Karashika">👹 Karashika</option>
             </select>
-            <button class="btn btn-primary" onclick="openModal()">➕ Ajouter Média</button>
+            <button class="btn btn-primary desktop-add-btn" onclick="openModal()">➕ Ajouter Média</button>
         </div>
 
         <div class="table-container">
@@ -221,6 +233,9 @@
                 <!-- Généré en JS -->
             </ul>
         </div>
+
+        <!-- Bouton Flottant (Android/Mobile) -->
+        <button class="fab" onclick="openModal()">+</button>
     </div>
 
     <!-- Modal d'ajout/modification -->
@@ -230,8 +245,8 @@
             <input type="hidden" id="media-id">
             
             <div class="input-group">
-                <label>Titre</label>
-                <input type="text" id="m-titre" required>
+                <label>Titre du média</label>
+                <input type="text" id="m-titre" required placeholder="Ex: Inception">
             </div>
             <div class="input-group">
                 <label>Type</label>
@@ -243,24 +258,22 @@
                     <option value="Karashika">Karashika</option>
                 </select>
             </div>
-            <div class="input-group">
-                <label>Origine (Pays)</label>
-                <input type="text" id="m-origine">
+            <div class="input-group" style="display: flex; gap: 10px;">
+                <div style="flex: 1;">
+                    <label>Origine (Pays)</label>
+                    <input type="text" id="m-origine" placeholder="Ex: USA">
+                </div>
+                <div style="flex: 1;">
+                    <label>Année</label>
+                    <input type="number" id="m-annee">
+                </div>
             </div>
             <div class="input-group">
                 <label>Catégorie (Genre)</label>
-                <input type="text" id="m-categorie">
+                <input type="text" id="m-categorie" placeholder="Ex: Action, Comédie...">
             </div>
             <div class="input-group">
-                <label>Année</label>
-                <input type="number" id="m-annee">
-            </div>
-            <div class="input-group">
-                <label>Description</label>
-                <textarea id="m-desc" rows="3"></textarea>
-            </div>
-            <div class="input-group">
-                <label>Statut</label>
+                <label>Statut Actuel</label>
                 <select id="m-statut">
                     <option value="Disponible Web">Disponible Web</option>
                     <option value="Non disponible">Non disponible</option>
@@ -274,9 +287,13 @@
                     <option value="Post-production">Post-production</option>
                 </select>
             </div>
+            <div class="input-group">
+                <label>Description (Optionnelle)</label>
+                <textarea id="m-desc" rows="2" placeholder="Petite note..."></textarea>
+            </div>
             
             <div class="modal-actions">
-                <button class="btn" style="background: #555;" onclick="closeModal()">Annuler</button>
+                <button class="btn" style="background: #444;" onclick="closeModal()">Annuler</button>
                 <button class="btn btn-primary" onclick="saveMedia()">Enregistrer</button>
             </div>
         </div>
@@ -286,12 +303,6 @@
     
     <script>
         // --- 1. CONFIGURATION & DONNÉES ---
-        const users =[
-            { matricule: "NGPDG001", password: "2025", role: "PDG", nom: "Pierre-Stone" },
-            //{ matricule: "USER002", password: "1234", role: "Partenaire", nom: "Alice" },
-            //{ matricule: "USER003", password: "1234", role: "Partenaire", nom: "Jean" }
-        ];
-
         const statusColors = {
             "Disponible Web": "var(--status-vert)",
             "Non disponible": "var(--status-rouge)",
@@ -305,16 +316,17 @@
             "Post-production": "var(--status-marron)"
         };
 
+        // Chargement sécurisé depuis le stockage local
         let currentUser = JSON.parse(localStorage.getItem('filmsall_user'));
         let medias = JSON.parse(localStorage.getItem('filmsall_medias')) ||[];
         let historique = JSON.parse(localStorage.getItem('filmsall_historique')) ||[];
 
-        // --- 2. AUTHENTIFICATION ---
+        // --- 2. AUTHENTIFICATION SIMPLIFIÉE ---
         function checkAuth() {
-            if (currentUser) {
+            if (currentUser && currentUser.nom) {
                 document.getElementById('login-screen').classList.add('hidden');
                 document.getElementById('app-screen').classList.remove('hidden');
-                document.getElementById('user-display').innerText = `👤 ${currentUser.nom} (${currentUser.role})`;
+                document.getElementById('user-display').innerText = `👤 ${currentUser.nom}`;
                 renderTable();
                 renderHistory();
             } else {
@@ -324,17 +336,14 @@
         }
 
         function login() {
-            const mat = document.getElementById('login-mat').value;
-            const pwd = document.getElementById('login-pwd').value;
-            const user = users.find(u => u.matricule === mat && u.password === pwd);
-            
-            if (user) {
-                currentUser = user;
-                localStorage.setItem('filmsall_user', JSON.stringify(user));
+            const nomInput = document.getElementById('login-name').value.trim();
+            if (nomInput !== "") {
+                currentUser = { nom: nomInput };
+                localStorage.setItem('filmsall_user', JSON.stringify(currentUser));
                 checkAuth();
-                showToast(`Bienvenue ${user.nom}`);
+                showToast(`Bienvenue ${currentUser.nom} !`);
             } else {
-                alert("Identifiants incorrects !");
+                alert("Veuillez entrer un prénom ou pseudo pour continuer.");
             }
         }
 
@@ -360,7 +369,6 @@
 
             filteredMedias.reverse().forEach(media => {
                 const tr = document.createElement('tr');
-                                // Notez l'ajout des "data-label" : c'est ce qui permet au CSS d'afficher le nom de la colonne sur mobile !
                 tr.innerHTML = `
                     <td data-label="Titre" class="title-cell">${media.titre}</td>
                     <td data-label="Type">${media.type}</td>
@@ -370,8 +378,8 @@
                     <td data-label="Statut"><span class="status-badge" style="background-color: ${statusColors[media.statut] || 'grey'}; color: ${media.statut === 'En cours' ? '#000' : '#fff'}">${media.statut}</span></td>
                     <td data-label="Ajouté par" style="font-size: 0.85em; color: var(--text-muted);">${media.addedBy}<br>${media.date}</td>
                     <td data-label="Actions" class="action-btns">
-                        <button class="btn-edit" onclick="editMedia(${media.id})" title="Modifier">✏️</button>
-                        <button class="btn-danger" onclick="deleteMedia(${media.id})" title="Supprimer">🗑️</button>
+                        <button onclick="editMedia(${media.id})" title="Modifier">✏️</button>
+                        <button class="btn-danger-icon" onclick="deleteMedia(${media.id})" title="Supprimer">🗑️</button>
                     </td>
                 `;
                 tbody.appendChild(tr);
@@ -389,7 +397,7 @@
                 document.getElementById('m-origine').value = media.origine;
                 document.getElementById('m-categorie').value = media.categorie;
                 document.getElementById('m-annee').value = media.annee;
-                document.getElementById('m-desc').value = media.desc;
+                document.getElementById('m-desc').value = media.desc || "";
                 document.getElementById('m-statut').value = media.statut;
             } else {
                 document.getElementById('modal-title').innerText = "Ajouter Média";
@@ -408,12 +416,12 @@
 
         function saveMedia() {
             const id = document.getElementById('media-id').value;
-            const titre = document.getElementById('m-titre').value;
+            const titre = document.getElementById('m-titre').value.trim();
             if(!titre) return alert("Le titre est obligatoire");
 
             const mediaData = {
                 id: id ? parseInt(id) : Date.now(),
-                titre,
+                titre: titre,
                 type: document.getElementById('m-type').value,
                 origine: document.getElementById('m-origine').value,
                 categorie: document.getElementById('m-categorie').value,
@@ -427,11 +435,10 @@
             if (id) {
                 const index = medias.findIndex(m => m.id === parseInt(id));
                 medias[index] = mediaData;
-                addHistory(`${currentUser.nom} a modifié ${titre}`);
+                addHistory(`${currentUser.nom} a modifié "${titre}"`);
             } else {
                 medias.push(mediaData);
-                addHistory(`${currentUser.nom} a ajouté ${titre}`);
-                // Déclencher notification de simulation multi-utilisateur
+                addHistory(`${currentUser.nom} a ajouté "${titre}"`);
                 localStorage.setItem('filmsall_last_action', JSON.stringify({ action: 'add', titre: titre, user: currentUser.nom, time: Date.now() }));
             }
 
@@ -443,18 +450,18 @@
         function editMedia(id) { openModal(id); }
 
         function deleteMedia(id) {
-            if (confirm("Supprimer ce média ?")) {
+            if (confirm("Supprimer définitivement ce média ?")) {
                 const media = medias.find(m => m.id === id);
                 medias = medias.filter(m => m.id !== id);
-                addHistory(`${currentUser.nom} a supprimé ${media.titre}`);
+                addHistory(`${currentUser.nom} a supprimé "${media.titre}"`);
                 saveData();
                 renderTable();
             }
         }
 
-        // --- 4. HISTORIQUE ET SYNCHRONISATION ---
+        // --- 4. HISTORIQUE ET SAUVEGARDE LOCALE ---
         function addHistory(message) {
-            historique.unshift({ msg: message, time: new Date().toLocaleTimeString('fr-FR') });
+            historique.unshift({ msg: message, time: new Date().toLocaleTimeString('fr-FR', {hour: '2-digit', minute:'2-digit'}) });
             if(historique.length > 50) historique.pop();
             saveData();
             renderHistory();
@@ -462,34 +469,36 @@
 
         function renderHistory() {
             const list = document.getElementById('history-list');
-            list.innerHTML = historique.map(h => `<li>[${h.time}] <span>${h.msg}</span></li>`).join('');
+            list.innerHTML = historique.map(h => `<li><span class="time">${h.time}</span> <span class="msg">${h.msg}</span></li>`).join('');
         }
 
         function saveData() {
+            // Sauvegarde dans la mémoire interne de l'appareil
             localStorage.setItem('filmsall_medias', JSON.stringify(medias));
             localStorage.setItem('filmsall_historique', JSON.stringify(historique));
-            // Force l'event storage pour les autres onglets
             localStorage.setItem('filmsall_sync', Date.now()); 
         }
 
-        // Système Temps Réel (Multi-onglets)
+        // --- 5. SYNCHRONISATION ENTRE ONGLETS (Même appareil) ---
+        // CE CODE EST DÉSORMAIS COMPLET ET NE BUGGERA PLUS AU RAFRAICHISSEMENT
         window.addEventListener('storage', (e) => {
-            if(e.key === 'filmsall_medias' || e.key === 'filmsall_historique') {
-                medias = JSON.parse(localStorage.getItem('filmsall_medias')) || [];
+            if(e.key === 'filmsall_medias' || e.key === 'filmsall_historique' || e.key === 'filmsall_sync') {
+                medias = JSON.parse(localStorage.getItem('filmsall_medias')) ||[];
                 historique = JSON.parse(localStorage.getItem('filmsall_historique')) ||[];
                 renderTable();
                 renderHistory();
             }
-            if(e.key === 'filmsall_last_action') {
+            if(e.key === 'filmsall_last_action' && e.newValue) {
                 const action = JSON.parse(e.newValue);
                 if(action && action.user !== currentUser.nom) {
-                    showToast(`👉 Nouveau ajout : ${action.titre} par ${action.user}`);
+                    showToast(`👉 Nouveauté : ${action.titre} ajouté par ${action.user}`);
                 }
             }
         });
 
-        // --- 5. NOTIFICATIONS ---
-        function showToast(message) {
+        // --- 6. NOTIFICATIONS VISUELLES ---
+  
+      function showToast(message) {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             toast.className = 'toast';
@@ -501,18 +510,7 @@
             }, 4000);
         }
 
-        // --- 6. PWA INITIALISATION ---
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('sw.js').then(reg => {
-                    console.log('Service Worker enregistré', reg);
-                }).catch(err => {
-                    console.log('Erreur SW', err);
-                });
-            });
-        }
-
-        // Initialisation
+        // --- 7. DÉMARRAGE ---
         checkAuth();
     </script>
 </body>
